@@ -335,7 +335,7 @@ S.page('privacy/', 'Privacy notice — Batumi/Real Estate', 'What data this site
 <h2>Who sees it</h2><p>The site operator and the real estate agency that prepares your shortlist. We do not sell your data or share it with anyone else unless the law requires it.</p>
 <h2>How long we keep it</h2><p>As long as needed to answer and support your purchase, or until you ask us to delete it.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your data.</p>
-<h2>Analytics</h2><p>We may use Google Analytics and Yandex Metrica through Google Tag Manager. They set cookies only if you agree; you can change this under “Cookie settings” in the footer.</p></div></section>''',
+<h2>Analytics</h2><p>We use Google Analytics and Yandex Metrica through Google Tag Manager. They run only if you agree. Yandex Metrica also records how visitors use the page: clicks, scrolling and mouse movement. What you type into the form is left out of these recordings. Your consent is optional; you can change this under “Cookie settings” in the footer.</p></div></section>''',
  h1='Privacy notice', lede='How we handle the data you send through the request form.')
 
 S.finish()
