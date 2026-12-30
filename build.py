@@ -320,9 +320,9 @@ S.page('faq/', 'Batumi real estate FAQ', 'Short answers about buying property in
 S.page('about/', 'About Batumi/Real Estate', 'Who runs this guide to Batumi property, where the data comes from and how we keep it current.', [('about/', 'About')], f'''
 <section class="band"><div class="wrap two"><div class="prose"><h2>What this is</h2><p>Batumi/Real Estate is an English guide for people thinking of buying property in Batumi. It brings prices, areas, rules and taxes together in plain language.</p>
 <p>If you send a request, it may be handled by a real estate agency we work with.</p>
-<h2>How we work</h2><ul class="txt"><li>Every figure names its source and period.</li><li>We do not mix price series from different analysts in one comparison.</li><li>This is general information, not legal advice.</li></ul></div>
+<h2>How we work</h2><ul class="txt"><li>Key figures name their source and period.</li><li>We do not mix price series from different analysts in one comparison.</li><li>This is general information, not legal advice.</li></ul></div>
 <div class="prose"><h2>Who runs this site</h2>{S.identity()}<h2>Spotted an error?</h2><p>Rules and prices change. Tell us via the {S.a("contact/", "contact page")}.</p></div></div></section>''',
- h1='About this guide', lede='An English guide to buying in Batumi, with a source and period for every figure.')
+ h1='About this guide', lede='An English guide to buying in Batumi: prices, areas and how a purchase works.')
 
 S.page('contact/', 'Contact — Batumi/Real Estate', 'Ask a question about buying property in Batumi or request a shortlist of apartments.', [('contact/', 'Contact')], f'''
 <section class="band"><div class="wrap two"><div class="prose"><h2>Ask us</h2><p>We can answer questions about areas and the buying process and send a shortlist. We do not give legal advice.</p>{S.identity()}</div>
