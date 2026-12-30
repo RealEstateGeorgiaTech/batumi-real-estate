@@ -49,17 +49,17 @@ SRC = {
  'rs': ('Revenue Service of Georgia', 'https://www.rs.ge'),
 }
 
-S = Site(domain='https://batumi-real-estate.com', lang='en', out=OUT, utm='batumi-real-estate', theme_css=THEME,
+S = Site(domain='https://batumi-real-estate.com', lang='en', out=OUT, name='Batumi Real Estate Guide', theme_css=THEME,
          fonts_href='https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap',
          logo='Batumi<span>/</span>Real Estate',
          nav=[('', 'Home'), ('areas/', 'Areas'), ('prices/', 'Prices'), ('how-to-buy/', 'How to buy'), ('costs-and-taxes/', 'Costs &amp; taxes'),
               ('residence-permit/', 'Residence'), ('rental-yields/', 'Rental yields'), ('faq/', 'FAQ')],
          labels=dict(home='Home', updated='Last updated', sources='Sources', crumbs='Breadcrumb', nav='Sections', facts_label='Key figures',
                      sources_note='Every figure carries its period and the study it comes from. Analysts measure different market segments, so compare numbers only within one source.',
-                     draft='Draft for review. Sample listings are placeholders; every other figure is sourced.',
+                     draft='Draft for review. Hidden from search engines.',
                      disclaimer='This guide is general information, not legal or tax advice.',
-                     submit='Send request', form_draft='Draft: the form is not connected yet, nothing was sent.'),
-         footer_blurb='<b>Batumi/Real Estate</b> is an independent English guide to buying property in Batumi, part of the <a href="{BRIK}">Brik</a> project.',
+                     submit='Send request', form_draft=''),
+         footer_blurb='<b>Batumi/Real Estate</b> is an English guide to buying property in Batumi: prices by area, rules, taxes and rental yields.',
          footer_cols=[('Buying', [('how-to-buy/', 'How to buy'), ('buying-remotely/', 'Buying remotely'), ('costs-and-taxes/', 'Costs &amp; taxes'), ('residence-permit/', 'Residence permit')]),
                       ('Market', [('areas/', 'Areas'), ('prices/', 'Prices'), ('rental-yields/', 'Rental yields'), ('faq/', 'FAQ')]),
                       ('About', [('about/', 'About'), ('contact/', 'Contact'), ('privacy/', 'Privacy')])],
@@ -102,7 +102,7 @@ def form():
 <label>Area<select name="area"><option>Not sure yet</option>{opts}</select></label>
 <label>Goal<select name="goal"><option>Rental income</option><option>Holiday home</option><option>Residence permit</option><option>Moving to Batumi</option></select></label>''')
 
-CTA = lambda c, t='Browse Batumi listings on Brik', x='Apartments from developers, agencies and owners, with filters by area, price and size.': S.cta(c, t, x, 'Open listings')
+CTA = lambda c, t='Get a shortlist of Batumi apartments', x='Send your budget, size and preferred area, and we will reply with matching options.': S.cta(c, t, x, 'Get a shortlist')
 
 # ---------------- pages ----------------
 S.page('', 'Batumi real estate — prices, areas and buying as a foreigner',
@@ -123,7 +123,7 @@ S.page('', 'Batumi real estate — prices, areas and buying as a foreigner',
 <section class="band alt"><div class="wrap two">
  <div><h2>Who buys in Batumi</h2><p>Among developers surveyed by Galt &amp; Taggart for January–August 2026, Georgian citizens made 28% of purchases. The largest foreign groups were buyers from Ukraine, Russia and Belarus (19%), Europe (17%) and Israel (12%).</p>
  <p>Foreign demand is why Batumi behaves differently from Tbilisi, where buyers are mostly local.</p></div>
- <div><h2>Listings from Brik</h2><p>A live selection of Batumi apartments will appear here once the feed is connected. Meanwhile, the full catalogue is on the main site.</p><a class="btn" href="{S.brik('home-listings')}">See Batumi listings</a></div>
+ <div><h2>Compare before you choose</h2><p>Average prices differ almost twofold between areas, and rental yields depend on the building as much as the location. Start with the area pages, then check the costs of owning.</p>{S.related([('areas/', 'Areas'), ('prices/', 'Prices'), ('rental-yields/', 'Rental yields'), ('costs-and-taxes/', 'Costs and taxes')])}</div>
 </div></section>
 <section class="band"><div class="wrap">
  <h2>Six steps to buy</h2>
@@ -137,8 +137,8 @@ S.page('', 'Batumi real estate — prices, areas and buying as a foreigner',
  </ol>
 </div></section>
 <section class="band alt" id="lead"><div class="wrap two">
- <div><h2>Get a shortlist</h2><p>Tell us your budget, area and goal. A Brik agent will send matching apartments and answer questions about the purchase. Your request goes to the Brik team only; see the {S.a("privacy/", "privacy notice")}.</p>
- <p class="sub">Content is reviewed by Brik's partners in Georgia. {S.a("about/", "About this guide")}</p></div>
+ <div><h2>Get a shortlist</h2><p>Tell us your budget, area and goal. We will send matching apartments and answer questions about the purchase. How we handle your details is in the {S.a("privacy/", "privacy notice")}.</p>
+ <p class="sub">{S.a("about/", "About this guide")}</p></div>
  {form()}
 </div></section>''', srcs=['ii_2026', 'gt_aug', 'gt_kob', 'gt_sales', 'madloba_buy', 'eig'])
 
@@ -317,25 +317,25 @@ S.page('faq/', 'Batumi real estate FAQ', 'Short answers about buying property in
  h1='Frequently asked questions', lede='Short answers with links to the full pages. Figures as of November 2026.', srcs=['madloba_buy', 'ii_2026', 'gt_aug', 'sova', 'eig'],
  head_extra=f'\n<script type="application/ld+json">{ldq}</script>')
 
-S.page('about/', 'About Batumi/Real Estate', 'Who writes this guide, where the data comes from and how it relates to the Brik property platform.', [('about/', 'About')], f'''
+S.page('about/', 'About Batumi/Real Estate', 'Who runs this guide to Batumi property, where the data comes from and how we keep it current.', [('about/', 'About')], f'''
 <section class="band"><div class="wrap two"><div class="prose"><h2>What this is</h2><p>Batumi/Real Estate is an English guide for people thinking of buying property in Batumi. It brings prices, areas, rules and taxes together in plain language.</p>
-<p>The guide is part of <a href="{S.brik('about')}">Brik</a>, a property platform for Georgia. Listing links and the request form lead to Brik's catalogue and agency.</p>
-<h2>How we work</h2><ul class="txt"><li>Every figure names its source and period.</li><li>We do not mix price series from different analysts in one comparison.</li><li>Legal and tax pages are reviewed by Brik's partners in Georgia.</li><li>This is general information, not legal advice.</li></ul></div>
-<div class="prose"><h2>Authors</h2><div class="note">Draft: author and reviewer names, photos and experience go here.</div><h2>Spotted an error?</h2><p>Rules and prices change. Tell us via the {S.a("contact/", "contact page")}.</p></div></div></section>''',
- h1='About this guide', lede='An independent English guide to buying in Batumi, part of the Brik project.')
+<p>If you send a request, it may be handled by a real estate agency we work with.</p>
+<h2>How we work</h2><ul class="txt"><li>Every figure names its source and period.</li><li>We do not mix price series from different analysts in one comparison.</li><li>This is general information, not legal advice.</li></ul></div>
+<div class="prose"><h2>Who runs this site</h2>{S.identity()}<h2>Spotted an error?</h2><p>Rules and prices change. Tell us via the {S.a("contact/", "contact page")}.</p></div></div></section>''',
+ h1='About this guide', lede='An English guide to buying in Batumi, with a source and period for every figure.')
 
-S.page('contact/', 'Contact — Batumi/Real Estate', 'Contact the Brik team about buying property in Batumi.', [('contact/', 'Contact')], f'''
-<section class="band"><div class="wrap two"><div class="prose"><h2>Ask us</h2><p>A Brik agent can answer questions about areas, specific apartments and the buying process, and send a shortlist.</p><div class="note">Draft: phone, messengers, email and office address will be added before launch.</div></div>
+S.page('contact/', 'Contact — Batumi/Real Estate', 'Ask a question about buying property in Batumi or request a shortlist of apartments.', [('contact/', 'Contact')], f'''
+<section class="band"><div class="wrap two"><div class="prose"><h2>Ask us</h2><p>We can answer questions about areas and the buying process and send a shortlist. We do not give legal advice.</p>{S.identity()}</div>
 {form()}</div></section>''', h1='Contact', lede='Ask a question or request a shortlist of Batumi apartments.')
 
-S.page('privacy/', 'Privacy notice — Batumi/Real Estate', 'What data this site collects and how it is used.', [('privacy/', 'Privacy')], '''
-<section class="band"><div class="wrap prose"><div class="note">Draft for legal review: the legal entity, address and contact for data requests will be added before launch.</div>
+S.page('privacy/', 'Privacy notice — Batumi/Real Estate', 'What data this site collects and how it is used.', [('privacy/', 'Privacy')], f'''
+<section class="band"><div class="wrap prose">{S.identity()}
 <h2>What we collect</h2><p>What you enter in the request form: name, contact details, budget, area, goal and your message.</p>
-<h2>Why</h2><p>So a Brik agent can contact you and send apartments that match. We do not use it for anything else without your consent.</p>
-<h2>Who sees it</h2><p>The Brik team. We do not sell your data or share it with third parties unless the law requires it.</p>
+<h2>Why</h2><p>So we can contact you, answer your question and send apartments that match. We do not use it for anything else without your consent.</p>
+<h2>Who sees it</h2><p>The site operator and the real estate agency that prepares your shortlist. We do not sell your data or share it with anyone else unless the law requires it.</p>
 <h2>How long we keep it</h2><p>As long as needed to answer and support your purchase, or until you ask us to delete it.</p>
-<h2>Your rights</h2><p>You can ask to see, correct or delete your data. The main Brik site has its own privacy notice.</p>
-<h2>Analytics</h2><p>We may use web analytics. Links to Brik carry tags that show the visit came from this site.</p></div></section>''',
+<h2>Your rights</h2><p>You can ask to see, correct or delete your data.</p>
+<h2>Analytics</h2><p>We may use Google Analytics and Yandex Metrica through Google Tag Manager. They set cookies only if you agree; you can change this under “Cookie settings” in the footer.</p></div></section>''',
  h1='Privacy notice', lede='How we handle the data you send through the request form.')
 
 S.finish()
